@@ -1,0 +1,13 @@
+# CORTEX runtime state — never commit local ledgers, locks, or secrets
+memory/
+.cortex/
+*.lock
+*.log
+.env
+.env.*
+node_modules/
+*.pt
+
+# OS / editor
+.DS_Store
+Thumbs.db
