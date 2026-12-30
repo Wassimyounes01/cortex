@@ -16,6 +16,18 @@ The `recursive-learn` example should append one entry to a local history file. S
 
 The bundled jobs write illustrative records. Choose a meaningful check for each real job, since a growing file alone cannot tell you whether a result is useful.
 
+## Tell a fresh training result from an old success
+
+An automation dashboard may display the last successful training count long after the job stopped producing updates. A quick chat summary of that count can miss how old it is.
+
+**Worked example** — Try the bundled `self-play` verification rule on a practice record showing 30 completed episodes with a timestamp two hours old. The freshness check should reject it. Try a current record showing zero episodes and expect another failure. A current record with a positive count satisfies those two conditions.
+
+**What you gain** — A maintainer can distinguish outdated evidence from an empty result. Check both fields when diagnosing a missed run. A recent positive count alone cannot prove that this particular invocation added work.
+
+**When to keep it simple** — For a one-off task, open the output directly. Define a stricter check if every scheduled run must increase the count.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
