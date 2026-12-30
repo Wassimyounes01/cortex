@@ -2,10 +2,29 @@
 
 <h1 align="center">🧠 CORTEX</h1>
 
+Check whether a scheduled job actually produced the output you expected. Each job can have its own success rule, so an empty run is easier to spot even when the program exits normally.
+
+## Did the scheduled job actually produce anything?
+
+The `recursive-learn` example should append one entry to a local history file. Starting with zero entries, a successful run leaves one. If the program exits cleanly but the count stays at zero, that check fails.
+
+- **Watch a nightly report** — Adapt the history check to require a new report entry each night. An unchanged file gives you a concrete reason to investigate.
+- **Preview a scheduled run** — Inspect the planned commands and their starting counts before launching work. This lets you catch a missing or unexpected module early.
+
+> [!TIP]
+> Run `node scripts/cortex.cjs run --dry` to list the two bundled jobs and inspect their starting records without launching either one.
+
+The bundled jobs write illustrative records. Choose a meaningful check for each real job, since a growing file alone cannot tell you whether a result is useful.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>A self-supervising learning layer that preflights any pipeline, then re-optimizes it — and keeps learning.</b><br>
   <sub>Drop it into an existing repo. It maps what you run, finds where it leaks, and improves it on a schedule — with health-gates so it never "succeeds" while doing nothing.</sub>
 </p>
+
+</details>
 
 <p align="center">
   <code>preflight</code> · <code>supervised RL</code> · <code>recursive learning</code> · <code>pid-safe orchestration</code> · <code>$0 to run</code>
